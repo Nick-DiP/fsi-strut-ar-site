@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPOD AR Viewer</title>
+<link rel="stylesheet" href="style.css?v=5520a9ae16">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="loading"><div><b>Loading scene…</b><span id="loadPct"></span></div></div>
+
+<div id="overlay">
+  <div id="top">
+    <div id="titleBox" class="panel">
+      <b id="tTitle">SPOD AR Viewer</b>
+      <span id="tDesc"></span>
+    </div>
+    <div id="legend" class="panel">
+      <div class="small">p′ [kPa]</div>
+      <canvas id="cbar" width="128" height="10"></canvas>
+      <div class="legTicks"><span id="cLo"></span><span>0</span><span id="cHi"></span></div>
+      <div class="legRow small"><i class="sw" style="background:#2b4bff"></i><i class="sw" style="background:#ff3030"></i><span id="vortLabel"></span></div>
+      <div id="qrBox" hidden>
+        <div id="qr" aria-label="QR code linking to this case"></div>
+        <span>Scan to open this case on your phone</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="hint">Move your phone slowly to find the floor or table, then tap to place</div>
+
+  <div id="bottom">
+    <div id="arTools" class="panel row wrap">
+      <button id="replace" title="pick a new spot">⌖ Move</button>
+      <button id="rotL" title="rotate left">⟲</button>
+      <button id="rotR" title="rotate right">⟳</button>
+      <label class="mute" for="arScale">size</label>
+      <input type="range" id="arScale" min="-3" max="3" step="0.05" value="0" aria-label="size (log2)">
+      <span id="arScaleLabel" class="num">1×</span>
+      <button id="exitAR">Exit AR</button>
+    </div>
+
+    <div id="mainPanel" class="panel col">
+      <div id="casePick" class="col" hidden></div>
+      <div id="status" role="status"></div>
+      <div class="row">
+        <button id="pPlay" aria-label="play / pause">⏸</button>
+        <input type="range" id="phase" min="0" max="360" step="1" value="0" aria-label="phase (degrees)">
+        <span id="phaseLabel" class="num">0°</span>
+        <button id="moreBtn" aria-label="more controls" title="more controls">⚙</button>
+      </div>
+      <div id="layers"></div>
+
+      <div id="more" hidden>
+        <div class="grid2">
+          <label for="speed">speed</label>
+          <div class="row"><input type="range" id="speed" min="-3" max="2" step="0.05" value="0"><span id="speedLabel" class="num">1×</span></div>
+          <label for="gain">beam deflection</label>
+          <div class="row"><input type="range" id="gain" min="1" max="20" step="0.5" value="1"><span id="gainLabel" class="num">1×</span></div>
+          <label for="arrowScale">arrow length</label>
+          <div class="row"><input type="range" id="arrowScale" min="-2" max="2" step="0.1" value="0"><span id="arrowLabel" class="num">1×</span></div>
+          <label for="pOpacity">slice opacity</label>
+          <div class="row"><input type="range" id="pOpacity" min="0.1" max="1" step="0.05" value="0.7"><span id="pOpLabel" class="num">0.70</span></div>
+          <label for="vOpacity">isosurface opacity</label>
+          <div class="row"><input type="range" id="vOpacity" min="0.1" max="1" step="0.05" value="0.5"><span id="vOpLabel" class="num">0.50</span></div>
+        </div>
+        <div id="info" class="mute small"></div>
+      </div>
+
+      <div id="arEntry" class="row"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js?v=7354957900"></script>
+</body>
+</html>
